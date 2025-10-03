@@ -1,0 +1,37 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  color: #222;
+}
+nav {
+  margin-bottom: 12px;
+}
+.card {
+  border: 1px solid #ddd;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  background: #fbfbfb;
+}
+.badge {
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  margin-left: 8px;
+}
+.badge.success {
+  background: #d4f7dc;
+  color: #166534;
+}
+.badge.danger {
+  background: #ffd6d6;
+  color: #7a1212;
+}
+button {
+  padding: 6px 10px;
+  margin-left: 6px;
+}
+input {
+  padding: 6px;
+  margin: 6px 0;
+}

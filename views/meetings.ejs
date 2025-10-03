@@ -1,0 +1,40 @@
+<!-- <% include('layout', { title: title, user: user }) %> -->
+<%- include("partials/header", { title, user }) %>
+
+<h2>My Meetings</h2>
+
+<% if (meetings.length === 0) { %>
+<p>No meetings yet. <a href="/meetings/create">Create one</a>.</p>
+<% } %> <% meetings.forEach(meeting => { %>
+<div class="card">
+  <h3><%= meeting.title %></h3>
+  <p>
+    <strong>When:</strong> <%= new Date(meeting.scheduledAt).toLocaleString() %>
+  </p>
+  <p>
+    <strong>Link:</strong>
+    <a href="<%= meeting.meetUrl %>" target="_blank">Open Meet</a>
+  </p>
+
+  <h4>Participants</h4>
+  <ul>
+    <% meeting.participants.forEach(p => { %>
+    <li>
+      <%= p.name || p.email %> - <%= p.email %> <% if (p.joined) { %>
+      <span class="badge success">Joined</span>
+      <% } else { %>
+      <span class="badge danger">Not Joined</span>
+      <form
+        style="display: inline"
+        method="POST"
+        action="/meetings/<%= meeting._id %>/join"
+      >
+        <input type="hidden" name="email" value="<%= p.email %>" />
+        <button type="submit">Mark Joined</button>
+      </form>
+      <% } %>
+    </li>
+    <% }) %>
+  </ul>
+</div>
+<% }) %> <%- include("partials/footer") %>

@@ -1,0 +1,44 @@
+<% include('layout', { title: title, user: user }) %>
+
+<h2>Create Meeting</h2>
+
+<form method="POST" action="/meetings/create">
+  <label>Title</label><br />
+  <input type="text" name="title" required /><br /><br />
+
+  <label>Meet URL</label><br />
+  <input type="url" name="meetUrl" required /><br /><br />
+
+  <label>Scheduled At</label><br />
+  <input type="datetime-local" name="scheduledAt" required /><br /><br />
+
+  <h4>Participants</h4>
+  <div id="participants">
+    <div>
+      <input
+        type="email"
+        name="participants[0][email]"
+        placeholder="email"
+        required
+      />
+      <input type="text" name="participants[0][name]" placeholder="name" />
+    </div>
+  </div>
+  <button type="button" onclick="addParticipant()">+ Add participant</button
+  ><br /><br />
+
+  <button type="submit">Create</button>
+</form>
+
+<script>
+  let idx = 1;
+  function addParticipant() {
+    const container = document.getElementById("participants");
+    const html = `<div>
+    <input type="email" name="participants[${idx}][email]" placeholder="email" required />
+    <input type="text" name="participants[${idx}][name]" placeholder="name" />
+  </div>`;
+    container.insertAdjacentHTML("beforeend", html);
+    idx++;
+  }
+</script>

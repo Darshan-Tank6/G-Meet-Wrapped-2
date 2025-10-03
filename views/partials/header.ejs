@@ -1,0 +1,19 @@
+<!-- views/partials/header.ejs -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="/meetings">Meetings</a> |
+      <a href="/meetings/create">Create Meeting</a> | <% if (user) { %> Welcome,
+      <strong><%= user.name %></strong> |
+      <a href="/auth/logout">Logout</a>
+      <% } %>
+    </nav>
+    <hr />
+  </body>
+</html>
